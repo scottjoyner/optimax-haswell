@@ -20,6 +20,11 @@ class CompletionDecision:
 
 _BLOCKING_PATTERNS = (
     r"\bnot\s+(?:yet\s+)?completed\b",
+    # The positive side accepts "done"/"complete"/"finished" too, so a negation
+    # of any of those is equally an explicit "keep working" signal. Without
+    # this, "not done" matched a completion word and no blocker, authorizing
+    # completion whenever the independent evidence flags were all true.
+    r"\bnot\s+(?:yet\s+)?(?:done|complete|finished)\b",
     r"\b(?:still|currently)\s+(?:has|have|contains?)\b",
     r"\b(?:fail(?:s|ed|ing)?|broken|unresolved|incomplete|unfinished)\b",
     r"\bneeds?\s+more\s+work\b",
